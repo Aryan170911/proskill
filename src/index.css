@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /*
+   * Proskill Golden-Angle 4-Color Formula (from plan.md)
+   * Base color EM = #2563EB  → HSB(221.2°, 84.3%, 92.2%)
+   * 1. Primary (EM) : H=221.2°, S=84.3%, B=92.2%      → #2563EB
+   * 2. Accent       : H=(221.2-137.5)%360=83.7°, S=84.3%, B=95% → #A2F226
+   * 3. Light        : H=221.2°, S=38%,   B=81%        → #8099CF
+   * 4. Dark         : H=221.2°, S=84.3%, B=92.2×0.382=35.2% → #0E265A
+   */
+  --color-em: #2563EB;
+  --color-em-hover: #1D4ED8;
+  --color-accent: #A2F226;
+  --color-light-brand: #8099CF;
+  --color-dark-brand: #0E265A;
+
+  /* Brand Kit Neutrals */
+  --color-navy: #0B1020;
+  --color-navy-950: #070B16;
+  --color-surface-soft: #F3F6FC;
+  --color-ink: #0B1020;
+  --color-ink-muted: #475569;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-navy);
+    color: #ffffff;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle diagonal geometric pattern matching Proskill brand kit */
+.brand-grid-bg {
+  background-image:
+    linear-gradient(125deg, rgba(37, 99, 235, 0.16) 0%, transparent 42%),
+    linear-gradient(305deg, rgba(14, 38, 90, 0.65) 0%, transparent 55%),
+    radial-gradient(rgba(128, 153, 207, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+}
+
+.hero-diagonal-glow {
+  background:
+    radial-gradient(60% 70% at 82% 20%, rgba(37, 99, 235, 0.28) 0%, rgba(14, 38, 90, 0.08) 55%, transparent 100%),
+    linear-gradient(90deg, rgba(11, 16, 32, 0.98) 0%, rgba(11, 16, 32, 0.92) 42%, rgba(11, 16, 32, 0.56) 72%, rgba(11, 16, 32, 0.72) 100%);
+}
+
+.card-lift {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -16px rgba(11, 16, 32, 0.24);
+}
