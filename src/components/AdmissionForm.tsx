@@ -139,7 +139,7 @@ export function AdmissionForm({ selectedCourse, onCourseChange }: AdmissionFormP
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-[14px] border border-[#111827]/8 bg-white p-6 text-[#111827] shadow-[0_1px_2px_rgba(0,0,0,0.05)] sm:p-8"
+      className="rounded-[14px] border border-[#111827]/8 bg-white p-6 text-[#111827] shadow-[0_1px_2px_rgba(0,0,0,0.05)] sm:p-10"
       noValidate
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#111827]/8 pb-4">
@@ -168,7 +168,7 @@ export function AdmissionForm({ selectedCourse, onCourseChange }: AdmissionFormP
         ))}
       </div>
 
-      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="fullName" className="mb-1.5 block text-[13px] font-medium text-[#4B5565]">
             Full name
