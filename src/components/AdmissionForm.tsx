@@ -13,7 +13,7 @@ interface FormState {
   email: string
   course: string
   qualification: string
-  mode: 'Offline Lab (Chhapra)' | 'Online'
+  mode: 'Offline lab (Chhapra)' | 'Online'
 }
 
 export function AdmissionForm({ selectedCourse, onCourseChange }: AdmissionFormProps) {
@@ -23,7 +23,7 @@ export function AdmissionForm({ selectedCourse, onCourseChange }: AdmissionFormP
     email: '',
     course: selectedCourse || COURSES[0].title,
     qualification: QUALIFICATION_OPTIONS[0],
-    mode: 'Offline Lab (Chhapra)',
+    mode: 'Offline lab (Chhapra)',
   })
   const [error, setError] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState<FormState | null>(null)
@@ -52,15 +52,15 @@ export function AdmissionForm({ selectedCourse, onCourseChange }: AdmissionFormP
     e.preventDefault()
     const cleanPhone = form.phone.replace(/\D/g, '')
     if (form.fullName.trim().length < 2) {
-      setError('Enter your full name.')
+      setError('Enter your full name')
       return
     }
     if (cleanPhone.length < 10) {
-      setError('Enter a valid 10-digit mobile number.')
+      setError('Enter a valid 10-digit mobile number')
       return
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      setError('Enter a valid email address.')
+      setError('Enter a valid email address')
       return
     }
     setError(null)
@@ -68,43 +68,41 @@ export function AdmissionForm({ selectedCourse, onCourseChange }: AdmissionFormP
   }
 
   const inputClass =
-    'w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B1020] outline-none transition-colors focus:border-[#2563EB]'
+    'w-full h-11 rounded-[8px] border border-[#111827]/12 bg-white px-3 text-[14px] text-[#111827] placeholder:text-[#6B7487] outline-none transition-colors duration-150 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15'
 
   if (submitted) {
     const message = buildSummaryText(submitted)
     const whatsappHref = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(message)}`
     const mailHref = `mailto:${BRAND.email}?subject=${encodeURIComponent(
-      `Admission Inquiry — ${submitted.course} (${submitted.fullName})`
+      `Admission inquiry — ${submitted.course} (${submitted.fullName})`
     )}&body=${encodeURIComponent(message)}`
 
     return (
-      <div className="border border-slate-300 bg-white p-6 text-[#0B1020] sm:p-8">
-        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#2563EB]">
-          Inquiry Prepared
-        </p>
-        <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B1020]">
+      <div className="rounded-[14px] border border-[#111827]/8 bg-white p-6 text-[#111827] shadow-[0_1px_2px_rgba(0,0,0,0.05)] sm:p-8">
+        <p className="text-[12px] font-medium text-[#1D4ED8]">Inquiry prepared</p>
+        <h3 className="mt-1 text-[24px] font-medium tracking-[-0.015em] text-[#111827]">
           Send your application
         </h3>
-        <p className="mt-2 text-sm text-slate-600">
-          Your details are ready for <strong>{submitted.fullName}</strong>. Choose WhatsApp or email below to reach our admissions desk directly.
+        <p className="mt-2 text-[14px] leading-relaxed text-[#4B5565]">
+          Your details for {submitted.fullName} are ready. Send them straight to our admissions desk on WhatsApp or by email.
         </p>
 
-        <dl className="mt-6 grid grid-cols-1 gap-4 border-y border-slate-200 py-5 text-xs sm:grid-cols-2">
+        <dl className="mt-6 grid grid-cols-1 gap-4 border-y border-[#111827]/8 py-5 text-[13px] sm:grid-cols-2">
           <div>
-            <dt className="text-slate-500">Course</dt>
-            <dd className="mt-0.5 font-bold text-[#0B1020]">{submitted.course}</dd>
+            <dt className="text-[#6B7487]">Course</dt>
+            <dd className="mt-1 font-medium text-[#111827]">{submitted.course}</dd>
           </div>
           <div>
-            <dt className="text-slate-500">Mode</dt>
-            <dd className="mt-0.5 font-bold text-[#0B1020]">{submitted.mode}</dd>
+            <dt className="text-[#6B7487]">Mode</dt>
+            <dd className="mt-1 font-medium text-[#111827]">{submitted.mode}</dd>
           </div>
           <div>
-            <dt className="text-slate-500">Qualification</dt>
-            <dd className="mt-0.5 font-bold text-[#0B1020]">{submitted.qualification}</dd>
+            <dt className="text-[#6B7487]">Qualification</dt>
+            <dd className="mt-1 font-medium text-[#111827]">{submitted.qualification}</dd>
           </div>
           <div>
-            <dt className="text-slate-500">Mobile</dt>
-            <dd className="mt-0.5 font-bold text-[#0B1020]">{submitted.phone}</dd>
+            <dt className="text-[#6B7487]">Mobile</dt>
+            <dd className="mt-1 font-medium text-[#111827] tabular-nums">{submitted.phone}</dd>
           </div>
         </dl>
 
@@ -113,24 +111,24 @@ export function AdmissionForm({ selectedCourse, onCourseChange }: AdmissionFormP
             href={whatsappHref}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-sm bg-[#2563EB] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1D4ED8]"
+            className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-[8px] bg-[#2563EB] px-4 text-[14px] font-medium text-white transition-colors duration-150 hover:bg-[#1D4ED8]"
           >
-            <MessageCircle className="h-4 w-4" />
+            <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
             Send on WhatsApp
           </a>
           <a
             href={mailHref}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-sm border border-[#0B1020] bg-white px-5 py-3 text-sm font-bold text-[#0B1020] transition-colors hover:bg-slate-50"
+            className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-[8px] border border-[#111827]/15 bg-[#F5F7FA] px-4 text-[14px] font-medium text-[#111827] transition-colors duration-150 hover:bg-[#ECEFF4]"
           >
-            <Mail className="h-4 w-4" />
-            Send via Email
+            <Mail className="h-4 w-4" strokeWidth={1.5} />
+            Send via email
           </a>
         </div>
 
         <button
           type="button"
           onClick={() => setSubmitted(null)}
-          className="mt-5 text-xs font-semibold text-slate-600 underline underline-offset-4 hover:text-[#0B1020]"
+          className="mt-5 text-[13px] text-[#4B5565] underline decoration-[#111827]/20 underline-offset-4 transition-colors duration-150 hover:text-[#111827]"
         >
           Edit application details
         </button>
@@ -141,29 +139,28 @@ export function AdmissionForm({ selectedCourse, onCourseChange }: AdmissionFormP
   return (
     <form
       onSubmit={handleSubmit}
-      className="border border-slate-300 bg-white p-6 text-[#0B1020] sm:p-8"
+      className="rounded-[14px] border border-[#111827]/8 bg-white p-6 text-[#111827] shadow-[0_1px_2px_rgba(0,0,0,0.05)] sm:p-8"
       noValidate
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-4">
-        <h3 className="text-xl font-extrabold tracking-tight text-[#0B1020]">
-          Admission Inquiry
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#111827]/8 pb-4">
+        <h3 className="text-[20px] font-medium tracking-[-0.01em] text-[#111827]">
+          Admission inquiry
         </h3>
-        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-          Batch: {BRAND.batchDate}
+        <span className="font-mono text-[12px] text-[#6B7487] tabular-nums">
+          Batch {BRAND.batchDate}
         </span>
       </div>
 
-      {/* Mode Selector */}
-      <div className="mt-5 flex border-b border-slate-200">
-        {(['Offline Lab (Chhapra)', 'Online'] as const).map((option) => (
+      <div className="mt-5 inline-flex w-full rounded-[10px] bg-[#ECEFF4] p-1 sm:w-auto">
+        {(['Offline lab (Chhapra)', 'Online'] as const).map((option) => (
           <button
             key={option}
             type="button"
             onClick={() => setForm((prev) => ({ ...prev, mode: option }))}
-            className={`-mb-px border-b-2 px-4 py-2.5 text-xs font-bold transition-colors ${
+            className={`flex-1 rounded-[6px] px-4 py-2 text-[13px] font-medium transition-colors duration-150 sm:flex-none ${
               form.mode === option
-                ? 'border-[#2563EB] text-[#0B1020]'
-                : 'border-transparent text-slate-500 hover:text-[#0B1020]'
+                ? 'bg-white text-[#111827] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                : 'text-[#4B5565] hover:text-[#111827]'
             }`}
           >
             {option}
@@ -173,8 +170,8 @@ export function AdmissionForm({ selectedCourse, onCourseChange }: AdmissionFormP
 
       <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="fullName" className="mb-1.5 block text-xs font-bold text-slate-700">
-            Full Name
+          <label htmlFor="fullName" className="mb-1.5 block text-[13px] font-medium text-[#4B5565]">
+            Full name
           </label>
           <input
             id="fullName"
@@ -188,8 +185,8 @@ export function AdmissionForm({ selectedCourse, onCourseChange }: AdmissionFormP
         </div>
 
         <div>
-          <label htmlFor="phone" className="mb-1.5 block text-xs font-bold text-slate-700">
-            Mobile Number
+          <label htmlFor="phone" className="mb-1.5 block text-[13px] font-medium text-[#4B5565]">
+            Mobile number
           </label>
           <input
             id="phone"
@@ -203,14 +200,14 @@ export function AdmissionForm({ selectedCourse, onCourseChange }: AdmissionFormP
         </div>
 
         <div>
-          <label htmlFor="email" className="mb-1.5 block text-xs font-bold text-slate-700">
-            Email Address
+          <label htmlFor="email" className="mb-1.5 block text-[13px] font-medium text-[#4B5565]">
+            Email address
           </label>
           <input
             id="email"
             type="email"
             required
-            placeholder="you@example.com"
+            placeholder="name@example.com"
             value={form.email}
             onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
             className={inputClass}
@@ -218,8 +215,8 @@ export function AdmissionForm({ selectedCourse, onCourseChange }: AdmissionFormP
         </div>
 
         <div>
-          <label htmlFor="course" className="mb-1.5 block text-xs font-bold text-slate-700">
-            Track Interested In
+          <label htmlFor="course" className="mb-1.5 block text-[13px] font-medium text-[#4B5565]">
+            Course
           </label>
           <select
             id="course"
@@ -241,7 +238,7 @@ export function AdmissionForm({ selectedCourse, onCourseChange }: AdmissionFormP
         <div className="sm:col-span-2">
           <label
             htmlFor="qualification"
-            className="mb-1.5 block text-xs font-bold text-slate-700"
+            className="mb-1.5 block text-[13px] font-medium text-[#4B5565]"
           >
             Qualification
           </label>
@@ -261,21 +258,21 @@ export function AdmissionForm({ selectedCourse, onCourseChange }: AdmissionFormP
       </div>
 
       {error && (
-        <p className="mt-4 border-l-2 border-red-600 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">
+        <p className="mt-4 rounded-[8px] border border-[#dc2626]/20 bg-[#dc2626]/5 px-3 py-2 text-[13px] font-medium text-[#dc2626]">
           {error}
         </p>
       )}
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[11px] text-slate-500">
+        <p className="text-[12px] text-[#6B7487]">
           Replies via WhatsApp or {BRAND.email}
         </p>
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#2563EB] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1D4ED8]"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-[8px] bg-[#2563EB] px-5 text-[14px] font-medium text-white transition-colors duration-150 hover:bg-[#1D4ED8] active:scale-[0.98]"
         >
           Continue
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
         </button>
       </div>
     </form>

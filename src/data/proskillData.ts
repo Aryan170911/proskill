@@ -1,11 +1,11 @@
 export interface CourseItem {
   id: string
-  index: string
+  number: string
   title: string
   shortSubtitle: string
-  category: 'Core Tracks' | 'Design & Tools' | 'Career Prep'
+  category: 'Core tracks' | 'Design and tools' | 'Career prep'
   description: string
-  image: string
+  image?: string
   duration: string
   mode: string
   level: string
@@ -16,11 +16,11 @@ export interface CourseItem {
 
 export const BRAND = {
   name: 'Proskill',
-  subtitle: 'Engineering Upskilling Academy',
+  subtitle: 'Engineering upskilling academy',
   legalName: 'Skill Pro Engineering Academy',
   tagline: 'Learn. Practice. Grow.',
   batchDate: '15 Jan 2027',
-  batchLabel: 'January 15, 2027',
+  batchLabel: '15 January 2027',
   address: 'Chandmari Road, infront of CPS School, Chhapra, Saran (Bihar)',
   phones: ['+91 88618 73723', '+91 79707 23245'],
   whatsappNumber: '918861873723',
@@ -32,16 +32,16 @@ export const BRAND = {
 export const COURSES: CourseItem[] = [
   {
     id: 'civil-engineering',
-    index: '01',
+    number: '1',
     title: 'Civil Engineering',
-    shortSubtitle: 'Design, Drafting & Construction Technology',
-    category: 'Core Tracks',
+    shortSubtitle: 'Design, drafting and construction technology',
+    category: 'Core tracks',
     description:
-      'Structural drawing reading, RCC and steel construction technology, concrete quality checks, and complete building execution from layout to handover.',
+      'Structural drawing reading, RCC and steel construction technology, concrete quality checks, and building execution from layout to handover.',
     image: '/images/course-civil.jpg',
-    duration: '16 Weeks',
-    mode: 'Offline Lab + Online',
-    level: 'Diploma / B.Tech',
+    duration: '16 weeks',
+    mode: 'Offline lab and online',
+    level: 'Diploma and B.Tech',
     featured: true,
     highlights: [
       'Project lifecycle from site layout to final handover',
@@ -49,62 +49,62 @@ export const COURSES: CourseItem[] = [
       'Concrete technology, shuttering, curing, and QA/QC checks',
       'Bar Bending Schedule (BBS) and site documentation',
     ],
-    tools: ['AutoCAD', 'MS Excel', 'BOQ Formats', 'IS Codes'],
+    tools: ['AutoCAD', 'MS Excel', 'BOQ formats', 'IS codes'],
   },
   {
     id: 'peb-technology',
-    index: '02',
+    number: '2',
     title: 'PEB & Structural Engineering',
-    shortSubtitle: 'Design, Detailing & Steel Execution',
-    category: 'Core Tracks',
+    shortSubtitle: 'Design, detailing and steel execution',
+    category: 'Core tracks',
     description:
-      'Pre-Engineered Building framing systems, primary and secondary steel members, shop drawing detailing, fabrication coordination, and site erection sequencing.',
+      'Pre-Engineered Building framing systems, primary and secondary steel members, shop drawing detailing, fabrication coordination, and site erection.',
     image: '/images/course-peb.jpg',
-    duration: '12 Weeks',
-    mode: 'Offline Lab + Online',
-    level: 'Intermediate / Job-Ready',
+    duration: '12 weeks',
+    mode: 'Offline lab and online',
+    level: 'Intermediate',
     featured: true,
     highlights: [
       'Tapered rafters, built-up columns, purlins, girts, and bracing',
-      'Fabrication vs. site erection workflows and anchor bolt layouts',
+      'Fabrication and site erection workflows with anchor bolt layouts',
       'Connection detailing, GA drawings, and bill of materials',
-      'Case studies drawn from 21 years of industrial PEB projects',
+      'Industrial PEB case studies drawn from 21 years of field work',
     ],
-    tools: ['Tekla Basics', 'AutoCAD Steel', 'GA & Shop Drawings'],
+    tools: ['Tekla basics', 'AutoCAD steel', 'GA and shop drawings'],
   },
   {
     id: 'autocad-tekla',
-    index: '03',
+    number: '3',
     title: 'AutoCAD & Tekla Basics',
-    shortSubtitle: '2D Drafting & 3D Structural Detailing',
-    category: 'Design & Tools',
+    shortSubtitle: '2D drafting and 3D structural detailing',
+    category: 'Design and tools',
     description:
-      'Lab-based instruction on production drafting standards, structural steel GA drawings, and introductory 3D part modeling and numbering in Tekla Structures.',
+      'Lab-based instruction on production drafting standards, structural steel GA drawings, and introductory 3D part modeling and numbering in Tekla.',
     image: '/images/course-autocad.jpg',
-    duration: '8 Weeks',
-    mode: 'Computer Lab',
-    level: 'Beginner – Intermediate',
+    duration: '8 weeks',
+    mode: 'Computer lab',
+    level: 'Beginner to intermediate',
     featured: true,
     highlights: [
-      'Architectural plans, sections, elevations, and layer discipline',
+      'Architectural plans, sections, elevations, and layer standards',
       'Structural steel GA drawings and dimensioning conventions',
       'Introductory 3D steel modeling and part marks in Tekla',
       'Sheet sets, plotting standards, and drawing issue packages',
     ],
-    tools: ['AutoCAD 2D', 'Tekla Structures', 'Plot Layouts'],
+    tools: ['AutoCAD 2D', 'Tekla Structures', 'Plot layouts'],
   },
   {
     id: 'site-engineer',
-    index: '04',
+    number: '4',
     title: 'Site Engineer Training',
-    shortSubtitle: 'Execution, QA/QC, Safety & Site Videos',
-    category: 'Core Tracks',
+    shortSubtitle: 'Execution, QA/QC, safety and site videos',
+    category: 'Core tracks',
     description:
-      'Day-to-day field supervision: layout checks, daily progress reporting, contractor coordination, quality and safety audits, backed by real construction site video walkthroughs.',
+      'Field supervision fundamentals: layout checks, daily progress reporting, contractor coordination, quality and safety audits, and site video walkthroughs.',
     image: '/images/course-site.jpg',
-    duration: '10 Weeks',
-    mode: 'Classroom + Site Videos',
-    level: 'Freshers & Supervisors',
+    duration: '10 weeks',
+    mode: 'Classroom and site videos',
+    level: 'Freshers and supervisors',
     featured: true,
     highlights: [
       'Daily Progress Reports (DPR) and subcontractor coordination',
@@ -112,67 +112,64 @@ export const COURSES: CourseItem[] = [
       'Site safety compliance, PPE discipline, and hazard checks',
       'Annotated video walkthroughs from active industrial sites',
     ],
-    tools: ['DPR Formats', 'QA/QC Sheets', 'Safety Logs'],
+    tools: ['DPR formats', 'QA/QC sheets', 'Safety logs'],
   },
   {
     id: 'mechanical-engineering',
-    index: '05',
+    number: '5',
     title: 'Mechanical Engineering',
-    shortSubtitle: 'Design & Manufacturing Concepts',
-    category: 'Core Tracks',
+    shortSubtitle: 'Design and manufacturing concepts',
+    category: 'Core tracks',
     description:
-      'Industrial drawing interpretation, steel fabrication practices, welding symbols, equipment coordination with civil teams, and plant maintenance fundamentals.',
-    image: '/images/course-peb.jpg',
-    duration: '12 Weeks',
-    mode: 'Offline Lab + Online',
-    level: 'Diploma / B.Tech Mechanical',
+      'Industrial drawing interpretation, steel fabrication practices, welding symbols, equipment coordination with civil teams, and plant maintenance basics.',
+    duration: '12 weeks',
+    mode: 'Offline lab and online',
+    level: 'Diploma and B.Tech Mechanical',
     highlights: [
       'Engineering drawing interpretation and GD&T fundamentals',
       'Industrial fabrication, welding symbols, and inspection',
       'Equipment layout coordination with civil and structural teams',
       'Plant safety, maintenance, and shop-floor execution basics',
     ],
-    tools: ['AutoCAD', 'Fabrication Specs', 'Inspection Sheets'],
+    tools: ['AutoCAD', 'Fabrication specs', 'Inspection sheets'],
   },
   {
     id: 'quantity-estimation',
-    index: '06',
+    number: '6',
     title: 'Quantity Surveying, Estimation & Billing',
-    shortSubtitle: 'BOQ, Costing, Budgeting & RA Bills',
-    category: 'Design & Tools',
+    shortSubtitle: 'BOQ, costing, budgeting and RA bills',
+    category: 'Design and tools',
     description:
-      'Converting structural and architectural drawings into accurate material quantities, rate analyses, tender budgets, Measurement Books (MB), and contractor RA bills.',
-    image: '/images/course-civil.jpg',
-    duration: '6 Weeks',
-    mode: 'Online + Live Practice',
-    level: 'Job-Focused Track',
+      'Converting drawings into material quantities, rate analyses, tender budgets, Measurement Books (MB), and contractor Running Account (RA) bills.',
+    duration: '6 weeks',
+    mode: 'Online and live practice',
+    level: 'Job-focused track',
     highlights: [
       'Take-offs for earthwork, RCC, masonry, and structural steel',
       'Rate analysis, costing sheets, and budget variance tracking',
       'Measurement Books (MB) and Running Account (RA) billing',
-      'Working Excel BOQ templates you keep for the job',
+      'Working Excel BOQ templates kept after the batch',
     ],
-    tools: ['MS Excel', 'BOQ & MB Sheets', 'BBS Templates'],
+    tools: ['MS Excel', 'BOQ and MB sheets', 'BBS templates'],
   },
   {
     id: 'career-readiness',
-    index: '07',
+    number: '7',
     title: 'Interview Preparation',
-    shortSubtitle: 'Technical Rounds & Mock Panels',
-    category: 'Career Prep',
+    shortSubtitle: 'Technical rounds and mock panels',
+    category: 'Career prep',
     description:
-      'Site-tested technical Q&A for Civil, Mechanical, PEB, and Site Engineering roles, paired with resume tightening and 1-on-1 mock technical interviews.',
-    image: '/images/course-autocad.jpg',
-    duration: '4 Weeks',
-    mode: 'Online Live',
-    level: 'Final Year & Job Seekers',
+      'Site-tested technical Q&A for Civil, Mechanical, PEB, and Site Engineering roles, paired with resume review and 1-on-1 mock technical interviews.',
+    duration: '4 weeks',
+    mode: 'Online live',
+    level: 'Final year and job seekers',
     highlights: [
       'Practical interview questions drawn from real project execution',
-      'Clear, project-focused engineering resume review',
+      'Project-focused engineering resume review',
       '1-on-1 mock technical and HR interview rounds',
       'Role guidance across EPC sites, PEB plants, and design offices',
     ],
-    tools: ['Mock Interviews', 'Resume Review', 'Career Guidance'],
+    tools: ['Mock interviews', 'Resume review', 'Career guidance'],
   },
 ]
 
@@ -198,32 +195,29 @@ export const WHY_CHOOSE = [
     detail: 'See steel erection, concreting, and inspection routines before stepping on site.',
   },
   {
-    title: 'Placement & interview support',
-    detail: 'Structured mock panels, resume review, and direct career mentoring.',
+    title: 'Placement and interview support',
+    detail: 'Mock panels, resume review, and direct career mentoring for engineering roles.',
   },
 ]
 
+// Note: 1000+ and 90%+ originate from the reference UI mockup; confirm real figures before launch.
 export const IMPACT_STATS = [
-  { value: '21+', label: 'Years in Civil & PEB Industry' },
-  { value: '1000+', label: 'Students Guided & Trained' },
-  { value: '90%+', label: 'Placement Support Record' },
+  { value: '21+', label: 'Years in civil and PEB industry', source: 'Confirmed in plan' },
+  { value: '1000+', label: 'Students guided and trained', source: 'From mockup — confirm' },
+  { value: '90%+', label: 'Placement support rate', source: 'From mockup — confirm' },
 ]
 
 export const FOUNDER = {
   name: 'Brajesh Prasad',
-  title: 'Founder & Director',
+  title: 'Founder and Director',
   academy: 'Proskill · Skill Pro Engineering Academy',
-  experience: '21 Years of Professional Experience',
+  experience: '21 years of professional experience',
   image: '/images/brajesh-prasad.jpg',
   paragraphs: [
     'Brajesh Prasad is a Civil Engineering and Project Management professional with over 21 years of industry experience across project planning, coordination, and execution.',
     'His work covers construction and infrastructure projects with specialized depth in Pre-Engineered Buildings (PEB), structural engineering, steel fabrication, and industrial project development.',
     'Across two decades, he has handled the complete project lifecycle—from conceptual planning, design and detailing, estimation, budgeting, and procurement through site execution, quality control, safety compliance, and final handover.',
   ],
-  vision:
-    'Engineering education should move past textbooks. Students deserve practical drawings, fabrication exposure, and real site context so they walk into their first role prepared.',
-  mission:
-    'To develop technically competent, confident, and site-ready Civil and Mechanical Engineering professionals.',
   commitment:
     'Education builds knowledge, practical training builds confidence, and industry exposure builds successful careers.',
 }
@@ -244,10 +238,10 @@ export const EXPERTISE_AREAS: string[] = [
 ]
 
 export const TRAINING_MODES = [
-  'Online Courses — recorded modules & site video walkthroughs',
-  'Paid Practical Training — AutoCAD, Tekla, BOQ & PEB sprints',
-  'Student Admissions — offline lab batch in Chhapra (15 Jan 2027)',
-  'Institutional Workshops & Educational Brand Promotion',
+  'Online courses with recorded modules and site video walkthroughs',
+  'Paid practical training in AutoCAD, Tekla, BOQ and PEB',
+  'Offline computer lab admissions in Chhapra (15 January 2027)',
+  'Institutional workshops and educational brand promotion',
 ]
 
 export const QUALIFICATION_OPTIONS = [
@@ -255,6 +249,6 @@ export const QUALIFICATION_OPTIONS = [
   'B.Tech / B.E. in Civil Engineering',
   'Diploma in Mechanical Engineering',
   'B.Tech / B.E. in Mechanical Engineering',
-  'Working Site Engineer / Fresher',
-  'Other Technical Background',
+  'Working site engineer or fresher',
+  'Other technical background',
 ]

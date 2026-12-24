@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { ArrowRight, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { BRAND } from '../data/proskillData'
 
 const NAV_LINKS = [
@@ -23,27 +23,22 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-150 ${
         scrolled
-          ? 'border-white/12 bg-[#0B1020]'
-          : 'border-white/8 bg-[#0B1020]/90 backdrop-blur-sm'
+          ? 'border-[#EEF0F5]/10 bg-[#0B0D14]'
+          : 'border-[#EEF0F5]/8 bg-[#0B0D14]/90 backdrop-blur-sm'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
-        <a href="#home" className="flex items-center gap-3">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
+        <a href="#home" className="flex shrink-0 items-center gap-2.5">
           <img
             src="/images/proskill-mark.png"
             alt="Proskill mark"
-            className="h-9 w-auto object-contain"
+            className="h-8 w-auto object-contain"
           />
-          <div className="border-l border-white/15 pl-3 leading-none">
-            <span className="block text-lg font-extrabold tracking-tight text-white">
-              {BRAND.name}
-            </span>
-            <span className="mt-0.5 hidden text-[10px] font-medium uppercase tracking-[0.12em] text-[#8099CF] sm:block">
-              {BRAND.subtitle}
-            </span>
-          </div>
+          <span className="text-[17px] font-medium leading-none tracking-tight text-[#EEF0F5]">
+            {BRAND.name}
+          </span>
         </a>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary navigation">
@@ -51,7 +46,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-[13px] font-semibold text-slate-300 transition-colors hover:text-white"
+              className="text-[14px] font-normal text-[#A3A9B8] transition-colors duration-150 hover:text-[#EEF0F5]"
             >
               {link.label}
             </a>
@@ -61,33 +56,36 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <a
             href="#admissions"
-            className="hidden items-center gap-2 rounded-sm bg-[#2563EB] px-4 py-2 text-[13px] font-bold text-white transition-colors hover:bg-[#1D4ED8] sm:inline-flex"
+            className="hidden h-9 items-center justify-center rounded-[8px] bg-[#EEF0F5] px-4 text-[13px] font-medium text-[#0B0D14] transition-colors duration-150 hover:bg-white sm:inline-flex"
           >
-            Enroll Now
-            <ArrowRight className="h-3.5 w-3.5" />
+            Enroll now
           </a>
 
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-white/15 text-white hover:bg-white/10 lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-[#EEF0F5]/15 text-[#A3A9B8] transition-colors duration-150 hover:bg-[#1A1E28] hover:text-[#EEF0F5] lg:hidden"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
           >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {menuOpen ? (
+              <X className="h-4 w-4" strokeWidth={1.5} />
+            ) : (
+              <Menu className="h-4 w-4" strokeWidth={1.5} />
+            )}
           </button>
         </div>
       </div>
 
       {menuOpen && (
-        <div className="border-t border-white/10 bg-[#0B1020] px-5 pb-5 pt-2 lg:hidden">
-          <nav className="flex flex-col divide-y divide-white/8" aria-label="Mobile navigation">
+        <div className="border-t border-[#EEF0F5]/10 bg-[#0B0D14] px-5 pb-5 pt-2 lg:hidden">
+          <nav className="flex flex-col divide-y divide-[#EEF0F5]/8" aria-label="Mobile navigation">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="py-3 text-sm font-semibold text-slate-200 hover:text-white"
+                className="py-3 text-[15px] font-normal text-[#A3A9B8] transition-colors duration-150 hover:text-[#EEF0F5]"
               >
                 {link.label}
               </a>
@@ -96,10 +94,9 @@ export function Navbar() {
           <a
             href="#admissions"
             onClick={() => setMenuOpen(false)}
-            className="mt-4 flex w-full items-center justify-center gap-2 rounded-sm bg-[#2563EB] px-4 py-3 text-sm font-bold text-white hover:bg-[#1D4ED8]"
+            className="mt-4 flex h-11 w-full items-center justify-center rounded-[8px] bg-[#EEF0F5] px-4 text-[14px] font-medium text-[#0B0D14] transition-colors duration-150 hover:bg-white"
           >
             Enroll for {BRAND.batchDate}
-            <ArrowRight className="h-4 w-4" />
           </a>
         </div>
       )}

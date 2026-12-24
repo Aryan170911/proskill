@@ -1,52 +1,104 @@
 @import "tailwindcss";
 
 @theme {
-  /* Typography */
+  /* Type: Montserrat (brand kit, weights 400-600) + IBM Plex Mono (schedule figures) */
   --font-sans: "Montserrat", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+
+  /* Ink dark ramp (heydamir/unslop tokens.md) */
+  --color-ink-deep: #07080D;
+  --color-ink-bg: #0B0D14;
+  --color-ink-card: #11141C;
+  --color-ink-raised: #1A1E28;
+  --color-ink-text: #EEF0F5;
+  --color-ink-secondary: #A3A9B8;
+  --color-ink-muted: #7A8296;
+
+  /* Ink light ramp (heydamir/unslop tokens.md) */
+  --color-paper-bg: #F5F7FA;
+  --color-paper-card: #FFFFFF;
+  --color-paper-raised: #ECEFF4;
+  --color-paper-text: #111827;
+  --color-paper-secondary: #4B5565;
+  --color-paper-muted: #6B7487;
 
   /*
-   * Proskill Golden-Angle 4-Color Formula (plan.md)
-   * Base EM = #2563EB -> HSB(221.2°, 84.3%, 92.2%)
-   * 1. Primary (EM) : #2563EB (221.2°, 84.3%, 92.2%)
-   * 2. Accent       : #A2F226 ( 83.7°, 84.3%, 95.0%)  -- used sparingly as datum mark
-   * 3. Light        : #8099CF (221.2°, 38.0%, 81.0%)
-   * 4. Dark         : #0E265A (221.2°, 84.3%, 35.2%)
+   * Single brand accent from logo/brand kit & plan.md EM = #2563EB
+   * (Golden-angle tokens retained for reference:
+   *  Primary EM #2563EB | Accent #A2F226 | Light #8099CF | Dark #0E265A)
+   * Per unslop color discipline, chrome stays on the neutral ink ramp
+   * and #2563EB serves as the single restrained accent.
    */
-  --color-em: #2563EB;
-  --color-em-hover: #1D4ED8;
-  --color-accent: #A2F226;
-  --color-light-brand: #8099CF;
-  --color-dark-brand: #0E265A;
+  --color-accent: #2563EB;
+  --color-accent-hover: #1D4ED8;
+  --color-accent-ink: #1D4ED8;
 
-  /* Core neutrals */
-  --color-navy: #0B1020;
-  --color-navy-950: #070B16;
-  --color-paper: #FFFFFF;
-  --color-paper-muted: #F5F7FA;
+  /* Motion */
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-navy);
-    color: #ffffff;
-    scroll-padding-top: 4.75rem;
+    background-color: var(--color-ink-bg);
+    color: var(--color-ink-text);
+    scroll-padding-top: 64px;
+    overflow-x: clip;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    transition-timing-function: var(--ease-ui);
   }
 }
 
 .hero-scrim {
   background: linear-gradient(
     90deg,
-    rgba(11, 16, 32, 0.96) 0%,
-    rgba(11, 16, 32, 0.88) 44%,
-    rgba(11, 16, 32, 0.42) 76%,
-    rgba(11, 16, 32, 0.62) 100%
+    rgba(11, 13, 20, 0.94) 0%,
+    rgba(11, 13, 20, 0.84) 44%,
+    rgba(11, 13, 20, 0.34) 76%,
+    rgba(11, 13, 20, 0.56) 100%
   );
+}
+
+.btn-top-highlight {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.enter-rise {
+  animation: rise-in 420ms var(--ease-ui) both;
+}
+
+.enter-delay-1 {
+  animation-delay: 50ms;
+}
+
+.enter-delay-2 {
+  animation-delay: 100ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-rise {
+    animation: none;
+  }
 }
